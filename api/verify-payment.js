@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import Razorpay from "razorpay";
 import { createClient } from "@supabase/supabase-js";
+import { recordBragBookPayment, BragBookValidationError } from "../lib/bragbook-orders.js";
 import { recordCapturedPayment } from "../lib/paid-booking.js";
 
 export default async function handler(req, res) {
@@ -9,6 +10,8 @@ export default async function handler(req, res) {
   const { razorpay_order_id, razorpay_payment_id, razorpay_signature, bookingId } =
     req.body || {};
 
+  const bragBook = req.body?.productId === "brag-book";
+  const reference = bragBook ? req.body.orderRecordId : bookingId;
   if (
     typeof razorpay_order_id !== "string" ||
     typeof razorpay_payment_id !== "string" ||
@@ -16,8 +19,8 @@ export default async function handler(req, res) {
     !razorpay_order_id ||
     !razorpay_payment_id ||
     !razorpay_signature ||
-    !["string", "number"].includes(typeof bookingId) ||
-    !String(bookingId)
+    !["string", "number"].includes(typeof reference) ||
+    !String(reference)
   ) {
     return res.status(400).json({ verified: false });
   }
@@ -45,6 +48,15 @@ export default async function handler(req, res) {
     const [order, payment] = await Promise.all([
       rzp.orders.fetch(razorpay_order_id), rzp.payments.fetch(razorpay_payment_id),
     ]);
+    if (bragBook || order.notes?.productId === "brag-book") {
+      if (!bragBook || order.notes?.productId !== "brag-book" ||
+          String(order.notes?.order_record_id) !== String(reference)) {
+        return res.status(400).json({ verified: false, saved: false });
+      }
+      const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+      await recordBragBookPayment(db, order, payment);
+      return res.json({ verified: true, saved: true, orderRecordId: reference });
+    }
     if (String(order.notes?.booking_id) !== String(bookingId)) {
       return res.status(400).json({ verified: false, saved: false });
     }
@@ -58,6 +70,7 @@ export default async function handler(req, res) {
 
     await recordCapturedPayment(supabase, bookingId, payment);
   } catch (err) {
+    if (err instanceof BragBookValidationError) return res.status(400).json({ verified: false, saved: false });
     console.error("Payment verification: booking update failed");
     return res.status(500).json({ verified: true, saved: false });
   }

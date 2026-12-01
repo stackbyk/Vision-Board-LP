@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import { isIP } from "node:net";
 import { recordCapturedPayment } from "../lib/paid-booking.js";
+import { PRODUCTS } from "../lib/products.js";
+import { BragBookValidationError } from "../lib/bragbook-orders.js";
 import { SESSION_SLOTS } from "../lib/workshop-sessions.js";
 
 // Isolate the real handlers from all external services and credentials.
@@ -42,8 +44,8 @@ function setup({ saveError = null, insertError = null, deferred = false, payment
     const source = readFileSync(new URL(`../api/${file}`, import.meta.url), "utf8")
       .replace(/^import .*;\r?\n/gm, "")
       .replace("export default async function handler", "async function handler");
-    return new Function("Razorpay", "createClient", "crypto", "process", "console", "isIP", "recordCapturedPayment", "SESSION_SLOTS", `${source}; return handler;`)(
-      Razorpay, createClient, crypto, { env }, { error() {} }, isIP, (db, id, payment) => recordCapturedPayment(db, id, payment, async () => {}), SESSION_SLOTS,
+    return new Function("Razorpay", "createClient", "crypto", "process", "console", "isIP", "recordCapturedPayment", "SESSION_SLOTS", "PRODUCTS", "BragBookValidationError", `${source}; return handler;`)(
+      Razorpay, createClient, crypto, { env }, { error() {} }, isIP, (db, id, payment) => recordCapturedPayment(db, id, payment, async () => {}), SESSION_SLOTS, PRODUCTS, BragBookValidationError,
     );
   };
   const response = () => ({ code: 200, status(code) { this.code = code; return this; }, json(body) { this.body = body; return this; } });
@@ -158,4 +160,15 @@ test("verification uses Razorpay amount and rejects authorized-but-not-captured 
   await pending.verify({ method: "POST", body: pending.payment }, res);
   assert.equal(res.body.verified, false);
   assert.equal(pending.updates.length, 0);
+});
+
+
+test("explicit workshop product keeps the existing amount and booking flow", async () => {
+  const s = setup();
+  const res = s.response();
+  await s.create({ method: "POST", body: { ...s.booking, productId: "workshop" } }, res);
+  assert.equal(res.code, 200);
+  assert.equal(res.body.amount, 99900);
+  assert.equal(s.rows[0].slot_label, s.booking.session);
+  assert.equal(s.rows[0].payment_status, "pending");
 });

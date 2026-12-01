@@ -2,7 +2,22 @@
   "headers": [
     {
       "source": "/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "destination": "/brag-book/index.html",
+      "source": "/brag-book"
+    },
+    {
+      "destination": "/brag-book/index.html",
+      "source": "/brag-book/"
     }
   ]
 }
