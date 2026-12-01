@@ -109,11 +109,13 @@
     saveCart();
     render();
     if (drawer.open) announceCart();
+    document.dispatchEvent(new CustomEvent('lmd:cart-updated', { detail: { quantity: getCount() } }));
   }
 
   function addItem(id, requestedQuantity) {
     const quantity = Number(requestedQuantity);
     if (id !== product.id || !Number.isInteger(quantity) || quantity < 1) return false;
+    const previousCount = getCount();
     const existing = cart.items.find((item) => item.id === id);
     if (existing) {
       existing.quantity = Math.min(maxQuantity, existing.quantity + quantity);
@@ -121,14 +123,18 @@
       cart.items.push({ ...product, quantity: Math.min(maxQuantity, quantity) });
     }
     commit();
+    const added = getCount() - previousCount;
+    if (added > 0) document.dispatchEvent(new CustomEvent('lmd:cart-added', { detail: { quantity: added } }));
     return true;
   }
 
   function updateQty(id, quantity) {
     const item = cart.items.find((entry) => entry.id === id);
     if (!item || !Number.isInteger(quantity)) return;
+    const previous = item.quantity;
     item.quantity = Math.max(1, Math.min(maxQuantity, quantity));
     commit();
+    if (item.quantity > previous) document.dispatchEvent(new CustomEvent('lmd:cart-added', { detail: { quantity: item.quantity - previous } }));
   }
 
   function removeItem(id) {
@@ -145,10 +151,11 @@
     announceCart();
   }
 
-  function closeCart() {
+  function closeCart(restoreFocus = true) {
     if (!drawer.open) return;
     drawer.close();
     cancelAnimationFrame(announcementFrame);
+    if (!restoreFocus) return;
     const trigger = opener;
     if (trigger?.matches('[data-cart-trigger]')) {
       // Let the quick purchase bar update its visibility before restoring focus.
@@ -164,7 +171,7 @@
   document.addEventListener('lmd:add-to-cart', ({ detail }) => {
     if (detail?.productId !== product.id) return;
     if (addItem(detail.productId, detail.quantity)) {
-      openCart(document.activeElement?.closest('[data-cart-trigger]') ?? purchaseButton);
+      document.dispatchEvent(new CustomEvent('lmd:checkout'));
     }
   });
 
@@ -218,6 +225,10 @@
     }));
   });
 
-  window.lmdCart = { addItem, updateQty, removeItem, getCount, getTotal, openCart, closeCart };
+  function clearCart() {
+    cart.items = [];
+    commit();
+  }
+  window.lmdCart = { addItem, updateQty, removeItem, getCount, getTotal, openCart, closeCart, clearCart };
   render();
 })();

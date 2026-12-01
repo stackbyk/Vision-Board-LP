@@ -4,6 +4,36 @@
   <meta charset="utf-8">
   <base href="/brag-book/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Meta Pixel -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      try {
+        fbq("init", "1064122738786472");
+        fbq("track", "PageView");
+      } catch {}
+    </script>
   <title>The Ultimate Brag Book | Livin' My Dream</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,14 +47,17 @@
   <link rel="stylesheet" href="community-gallery.css">
   <link rel="stylesheet" href="story-behind.css">
   <script src="script.js" defer></script>
-  <script src="cart-drawer.js" defer></script>
+  <script src="cart-drawer.js?v=quantity-sync" defer></script>
   <script src="testimonials.js" defer></script>
-  <script src="sticky-cta.js" defer></script>
+  <script src="sticky-cta.js?v=checkout" defer></script>
   <script src="accordion.js" defer></script>
   <script src="diaries.js" defer></script>
   <script src="gallery-data.js"></script>
   <script src="community-gallery.js" defer></script>
   <link rel="stylesheet" href="faq.css">
+  <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link rel="stylesheet" href="checkout.css?v=compact-upfront-shipping">
+  <script src="checkout.js?v=compact-upfront-shipping" defer></script>
 </head>
 <body>
   <section class="announcement-bar" aria-label="Announcement" tabindex="0">
@@ -295,6 +328,58 @@
         <button type="button" class="cart-drawer__checkout" disabled>Checkout</button>
       </footer>
     </div>
+  </dialog>
+
+  <dialog class="brag-checkout" aria-labelledby="brag-checkout-title" aria-modal="true">
+    <button class="brag-checkout__close" type="button" aria-label="Close checkout">×</button>
+    <h2 id="brag-checkout-title" tabindex="-1">Checkout</h2>
+    <div class="brag-checkout__summary" aria-live="polite"></div>
+    <p class="brag-checkout__tax">Inclusive of taxes &amp; free shipping</p>
+    <form class="brag-checkout__form" novalidate>
+      <fieldset class="brag-checkout__fields">
+        <legend class="brag-checkout__sr">Contact and shipping details</legend>
+        <label class="brag-checkout__field">Full name
+          <input name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="bb-error-name">
+          <span class="brag-checkout__error" id="bb-error-name"></span>
+        </label>
+        <label class="brag-checkout__field">Email
+          <input name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="bb-error-email">
+          <span class="brag-checkout__error" id="bb-error-email"></span>
+        </label>
+        <label class="brag-checkout__field">Phone number (10 digits)
+          <input name="phone" type="tel" autocomplete="tel" maxlength="10" inputmode="numeric" required aria-describedby="bb-error-phone">
+          <span class="brag-checkout__error" id="bb-error-phone"></span>
+        </label>
+        <label class="brag-checkout__field">Pincode (6 digits)
+          <input name="pincode" type="text" autocomplete="postal-code" maxlength="6" inputmode="numeric" required aria-describedby="bb-error-pincode">
+          <span class="brag-checkout__error" id="bb-error-pincode"></span>
+        </label>
+        <label class="brag-checkout__field">Address line 1
+          <input name="line1" type="text" autocomplete="address-line1" maxlength="250" required aria-describedby="bb-error-line1">
+          <span class="brag-checkout__error" id="bb-error-line1"></span>
+        </label>
+        <label class="brag-checkout__field">Address line 2 (optional)
+          <input name="line2" type="text" autocomplete="address-line2" maxlength="250" aria-describedby="bb-error-line2">
+          <span class="brag-checkout__error" id="bb-error-line2"></span>
+        </label>
+        <label class="brag-checkout__field">City
+          <input name="city" type="text" autocomplete="address-level2" maxlength="100" required aria-describedby="bb-error-city">
+          <span class="brag-checkout__error" id="bb-error-city"></span>
+        </label>
+        <label class="brag-checkout__field">State / Union territory
+          <select name="state" autocomplete="address-level1" required aria-describedby="bb-error-state"><option value="">Choose state / Union territory</option></select>
+          <span class="brag-checkout__error" id="bb-error-state"></span>
+        </label>
+      </fieldset>
+      <button class="brag-checkout__submit" type="submit">Proceed to Pay</button>
+    </form>
+    <p class="brag-checkout__message" role="status" aria-live="polite"></p>
+    <div class="brag-checkout__delivery" hidden>
+      <h3>Shipping address</h3>
+      <p></p>
+    </div>
+    <p class="brag-checkout__reference" hidden></p>
+    <p class="brag-checkout__success-note" hidden>A confirmation email and shipping update will follow.</p>
   </dialog>
 
   <template id="cart-item-template">
