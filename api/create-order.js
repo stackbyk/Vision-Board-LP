@@ -1,10 +1,12 @@
 import Razorpay from "razorpay";
 import { createClient } from "@supabase/supabase-js";
 import { isIP } from "node:net";
+import { PRODUCTS } from "../lib/products.js";
+import { createBragBookOrder } from "../lib/bragbook-orders.js";
 import { SESSION_SLOTS } from "../lib/workshop-sessions.js";
 
-const AMOUNT_PAISE = 99900; // ₹999. The price is set only here, on the server.
-const CURRENCY = "INR";
+const AMOUNT_PAISE = 99900; // â‚¹999. The price is set only here, on the server.
+const CURRENCY = PRODUCTS.workshop.currency;
 
 // Reuse clients across requests in each warm server instance.
 const supabase = process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -16,6 +18,12 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
 
   try {
+    if (req.body?.productId === "brag-book") {
+      return await createBragBookOrder(req, res, supabase, rzp, process.env.RAZORPAY_KEY_ID);
+    }
+    if (req.body?.productId != null && req.body.productId !== "workshop") {
+      return res.status(400).json({ error: "Unknown product." });
+    }
     const { name, email, phone, countryDialCode, consent, session, bookingId } = req.body || {};
 
     // 1. Validate inputs

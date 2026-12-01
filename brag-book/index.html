@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/brag-book/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Meta Pixel -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      try {
+        fbq("init", "1064122738786472");
+        fbq("track", "PageView");
+      } catch {}
+    </script>
+  <title>The Ultimate Brag Book | Livin' My Dream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cart-drawer.css">
+  <link rel="stylesheet" href="testimonials.css">
+  <link rel="stylesheet" href="sticky-cta.css">
+  <link rel="stylesheet" href="accordion.css">
+  <link rel="stylesheet" href="diaries.css">
+  <link rel="stylesheet" href="community-gallery.css">
+  <link rel="stylesheet" href="story-behind.css">
+  <script src="script.js" defer></script>
+  <script src="cart-drawer.js?v=quantity-sync" defer></script>
+  <script src="testimonials.js" defer></script>
+  <script src="sticky-cta.js?v=checkout" defer></script>
+  <script src="accordion.js" defer></script>
+  <script src="diaries.js" defer></script>
+  <script src="gallery-data.js"></script>
+  <script src="community-gallery.js" defer></script>
+  <link rel="stylesheet" href="faq.css">
+  <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link rel="stylesheet" href="checkout.css?v=compact-upfront-shipping">
+  <script src="checkout.js?v=compact-upfront-shipping" defer></script>
+</head>
+<body>
+  <section class="announcement-bar" aria-label="Announcement" tabindex="0">
+    <div class="announcement-bar__track">
+      <p class="announcement-bar__message">
+        Includes <strong>Live Art of Bragging Workshop + Community Access</strong><span class="announcement-bar__divider" aria-hidden="true">|</span><strong>Free Shipping across India</strong>
+      </p>
+      <p class="announcement-bar__message announcement-bar__message--duplicate" aria-hidden="true">
+        Includes <strong>Live Art of Bragging Workshop + Community Access</strong><span class="announcement-bar__divider" aria-hidden="true">|</span><strong>Free Shipping across India</strong>
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="product" aria-label="Product">
+      <div class="product-gallery-column">
+        <div class="product-gallery gallery-sticky" role="group" aria-label="Product images">
+          <div class="product-gallery__rail">
+            <div class="product-gallery__thumbnails" role="group" aria-label="Choose a product image"></div>
+          </div>
+          <div class="product-gallery__frame">
+            <img class="product-gallery__image" alt="" loading="eager">
+            <video class="product-gallery__video" controls playsinline preload="metadata" loop muted aria-label="Brag Book Journal flip-through" hidden></video>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <p class="product-info__badge type-subheading">Guided Career &amp; Wins Journal</p>
+        <h1 class="product-info__title">The Brag Book Journal</h1>
+        <p class="product-info__tagline type-subheading">For those who do great work, yet doubt themselves.</p>
+        <p class="product-info__description">A guided achievement journal + live Art of Bragging workshop to help you articulate the value you bring to the table.</p>
+        <div id="price-block" class="product-purchase">
+          <div class="product-purchase__prices">
+            <strong class="product-purchase__current">₹1,499</strong>
+            <s class="product-purchase__original">₹1,899</s>
+            <span class="product-purchase__saving"></span>
+          </div>
+          <p class="product-purchase__note">Inclusive of taxes &amp; free shipping</p>
+          <hr class="product-purchase__divider">
+          <div class="product-purchase__actions">
+            <div class="product-purchase__stepper">
+              <button type="button" aria-label="Decrease quantity" disabled>−</button>
+              <output aria-label="Quantity">1</output>
+              <button type="button" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="product-purchase__cta">
+              <span class="product-purchase__label">Get My Brag Book <span class="product-purchase__arrow">→</span></span>
+              <span class="product-purchase__confirmation" hidden>Added ✓</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="testimonials" aria-roledescription="carousel" aria-label="Customer testimonials" tabindex="0">
+          <header class="testimonials__header">
+            <h2 class="type-subheading">Customer Testimonials</h2>
+            <span class="testimonials__counter" aria-live="off" aria-atomic="true"></span>
+          </header>
+          <div class="testimonials__slides"></div>
+          <footer class="testimonials__footer">
+            <a class="testimonials__more" href="#testimonials-wall" aria-label="Read more customer testimonials">Read more →</a>
+            <div class="testimonials__controls">
+              <button type="button" aria-label="Previous testimonial"><span aria-hidden="true">‹</span></button>
+              <button type="button" aria-label="Next testimonial"><span aria-hidden="true">›</span></button>
+            </div>
+          </footer>
+        </section>
+
+        <section id="product-description" class="product-description" aria-label="About the Brag Book">
+          <p class="product-description__lead">For the one who shows up, gets things done, and still forgets to give themselves credit.</p>
+          <p class="product-description__body">You put so much care into your work yet the moment it’s done, you brush it off and rush straight to the next thing. The Brag Book is a gentle, guided space to help you pause, notice the wins you usually overlook, and finally find the words to own your story.</p>
+        </section>
+        <section id="product-accordion" class="product-accordion" aria-label="Product details"></section>
+      </div>
+    </section>
+    <section class="diaries-introduction" aria-labelledby="diaries-heading">
+      <header class="diaries__header">
+        <p class="diaries__eyebrow type-subheading">The Brag Book Diaries</p>
+        <h2 id="diaries-heading">See the book. Hear from its owners.</h2>
+        <p class="diaries__intro">A closer look at the pages, along with experiences shared by people who’ve made it their own.</p>
+      </header>
+    </section>
+    <section id="testimonials-wall" class="community-gallery" aria-label="Community stories and posts" hidden>
+      <div class="community-gallery__controls">
+        <div class="community-gallery__filters" role="group" aria-label="Filter community posts"></div>
+        <div class="community-gallery__arrows">
+          <button type="button" aria-label="Scroll left">‹</button>
+          <button type="button" aria-label="Scroll right">›</button>
+        </div>
+      </div>
+      <div class="community-gallery__row" role="group" tabindex="0" aria-label="Community stories and posts, scrollable"></div>
+    </section>
+    <section class="diaries" aria-label="Video testimonials">
+      <div class="diaries__scroll-controls">
+        <button type="button" aria-label="Scroll left">‹</button>
+        <button type="button" aria-label="Scroll right">›</button>
+      </div>
+      <div class="diaries__filters" role="group" aria-label="Filter Instagram posts" hidden></div>
+      <div class="diaries__row" role="group" tabindex="0" aria-label="Brag Book diaries, scrollable"></div>
+    </section>
+    <section class="story-behind" aria-labelledby="story-heading">
+      <div class="story-behind__grid">
+        <div class="story-behind__portrait">
+          <figure class="story-behind__photo" data-story-reveal>
+            <img src="assets/images/shraddha-with-brag-book.jpg.png" alt="CA Shraddha Kalani, founder of Livin' My Dream, holding the Brag Book journal" width="1080" height="1350" loading="lazy" decoding="async">
+          </figure>
+          <div class="story-behind__signature">
+            <p class="story-behind__name">CA Shraddha Kalani</p>
+            <p class="story-behind__role">Founder, Livin’ My Dream</p>
+          </div>
+        </div>
+        <div class="story-behind__text" data-story-reveal>
+          <p class="story-behind__eyebrow type-subheading">The Story Behind</p>
+          <h2 id="story-heading">The Brag Book began with a struggle I knew well: doing good work, yet constantly questioning whether I was good enough.</h2>
+          <div class="story-behind__body">
+            <p>By 25, I had cleared my CA, finished my master’s, and landed a dream job in Venture Capital- yet I sat in rooms feeling invisible, wondering if I was ever going to be “enough.”</p>
+            <p>That changed the day a mentor told me: <em>confidence isn’t a destination- it’s a daily practice.</em></p>
+            <p>I began saving every work compliment and small win in one place. Whenever self-doubt crept in, I went back to the evidence. If I had done it once, I could do it again.</p>
+            <p>After working with <strong>500+ professionals</strong> at Livin’ My Dream, I saw that exact pattern everywhere: capable, hardworking people who are far more self-critical than self-aware.</p>
+            <p>That’s why I created the Brag Book Journal paired with The Art of Bragging live session and community so you don’t just write your wins down, <strong class="story-behind__accent">you learn to own them out loud.</strong></p>
+            <p>Because the truth is, we are all just trying to grow and become better versions of ourselves.</p>
+            <p>And there’s no fun in doing it all alone. 🙂</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="faq" aria-labelledby="faq-heading">
+      <div class="faq__container">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq__card">
+          <h3>
+            <button class="faq__trigger" type="button" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1">
+              <span><span class="faq__number"></span><span class="faq__question">Is the Brag Book only for people in corporate jobs?</span></span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a-1" role="region" aria-labelledby="faq-q-1" inert>
+            <div class="faq__clip"><p class="faq__answer">No. You can use it to record your work as an employee, freelancer, solopreneur, or founder. There’s room for personal wins too- from handling a difficult conversation to learning something you’d been putting off.</p></div>
+          </div>
+        </div>
+        <div class="faq__card">
+          <h3>
+            <button class="faq__trigger" type="button" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+              <span><span class="faq__number"></span><span class="faq__question">What do I write if I haven’t achieved anything “big”?</span></span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a-2" role="region" aria-labelledby="faq-q-2" inert>
+            <div class="faq__clip"><p class="faq__answer">You don’t need a promotion, award, or business milestone to start. Think of a problem you solved, someone you helped, or feedback you received. The journal’s prompts help you look at what you actually did and give yourself credit for it.</p></div>
+          </div>
+        </div>
+        <div class="faq__card">
+          <h3>
+            <button class="faq__trigger" type="button" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+              <span><span class="faq__number"></span><span class="faq__question">Do I need to fill it in every day or complete every section?</span></span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a-3" role="region" aria-labelledby="faq-q-3" inert>
+            <div class="faq__clip"><p class="faq__answer">No. Different sections serve different purposes. You might map your career journey once, add wins each week, and return to the interview or client-pitch sections when you need them. You can leave pages unfinished and come back later.</p></div>
+          </div>
+        </div>
+        <div class="faq__card">
+          <h3>
+            <button class="faq__trigger" type="button" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+              <span><span class="faq__number"></span><span class="faq__question">What’s included in the Art of Bragging workshop?</span></span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a-4" role="region" aria-labelledby="faq-q-4" inert>
+            <div class="faq__clip"><p class="faq__answer">Your purchase includes one two-hour live online session with 8-10 participants. You’ll work through an experience of your own, identify your contribution, and practise explaining it for situations such as an interview, appraisal, or client conversation. You’ll have time to write in your journal during the session.</p></div>
+          </div>
+        </div>
+        <div class="faq__card">
+          <h3>
+            <button class="faq__trigger" type="button" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+              <span><span class="faq__number"></span><span class="faq__question">What if talking about myself makes me uncomfortable?</span></span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a-5" role="region" aria-labelledby="faq-q-5" inert>
+            <div class="faq__clip"><p class="faq__answer">That’s something we work on in the workshop. You’ll start by writing down what happened and what you did, then practise saying it in your own words. You choose which experience to share and how much detail you’re comfortable discussing.</p></div>
+          </div>
+        </div>
+        <div class="faq__card">
+          <h3>
+            <button class="faq__trigger" type="button" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+              <span><span class="faq__number"></span><span class="faq__question">How is the monthly Brag Practice Room different from the workshop?</span></span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a-6" role="region" aria-labelledby="faq-q-6" inert>
+            <div class="faq__clip"><p class="faq__answer">The workshop teaches you the approach. The monthly session gives you time to apply it again. Bring a recent or past experience- even one you’ve dismissed as “just doing my work” and we’ll use guided questions to help you unpack it, record it, and explain your contribution.</p></div>
+          </div>
+        </div>
+        <div class="faq__card">
+          <h3>
+            <button class="faq__trigger" type="button" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+              <span><span class="faq__number"></span><span class="faq__question">What happens in the WhatsApp community?</span></span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a-7" role="region" aria-labelledby="faq-q-7" inert>
+            <div class="faq__clip"><p class="faq__answer">You’ll receive short prompts to help you notice and document your wins between sessions. You can respond in the group or use the prompt privately in your journal. There’s no expectation to post every day.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="community-lightbox" aria-label="Community stories and posts" aria-modal="true">
+    <button class="community-lightbox__close" type="button" aria-label="Close" autofocus>×</button>
+    <button class="community-lightbox__previous" type="button" aria-label="Previous item">‹</button>
+    <div class="community-lightbox__viewer">
+      <div class="community-lightbox__media"></div>
+      <div class="community-lightbox__caption">
+        <span class="community-lightbox__counter" aria-live="polite"></span>
+        <a target="_blank" rel="noopener noreferrer" hidden>View original ↗</a>
+      </div>
+    </div>
+    <button class="community-lightbox__next" type="button" aria-label="Next item">›</button>
+  </dialog>
+
+  <div class="sticky-cta" role="region" aria-label="Quick purchase" aria-hidden="true" inert>
+    <img class="sticky-cta__thumbnail" width="44" height="44" alt="">
+    <span class="sticky-cta__title">The Brag Book Journal</span>
+    <div class="sticky-cta__prices">
+      <strong class="sticky-cta__current"></strong>
+      <s class="sticky-cta__original"></s>
+    </div>
+    <button class="sticky-cta__button" type="button" data-cart-trigger tabindex="-1">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M5 8h14l1 13H4L5 8Z M9 10V6a3 3 0 0 1 6 0v4"/>
+      </svg>
+      <span class="sticky-cta__label">Get My Brag Book →</span>
+      <span class="sticky-cta__confirmation" hidden>Added ✓</span>
+    </button>
+  </div>
+
+  <dialog class="cart-drawer" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-drawer__panel">
+      <header class="cart-drawer__header">
+        <h2>My Cart <span class="cart-drawer__count">0</span></h2>
+        <button type="button" class="cart-drawer__close" aria-label="Close cart" autofocus>×</button>
+      </header>
+      <div class="cart-drawer__status" aria-live="polite" aria-atomic="true"></div>
+      <div class="cart-drawer__body">
+        <ul class="cart-drawer__items"></ul>
+        <div class="cart-drawer__empty" hidden>
+          <p>Your cart is empty</p>
+          <button type="button" class="cart-drawer__continue">Continue shopping</button>
+        </div>
+        <div class="cart-drawer__discount">
+          <button type="button" class="cart-drawer__discount-toggle" aria-expanded="false" aria-controls="cart-discount-fields">
+            Discount <span aria-hidden="true">+</span>
+          </button>
+          <div id="cart-discount-fields" class="cart-drawer__discount-fields" hidden>
+            <input type="text" aria-label="Discount code" placeholder="Discount code">
+            <button type="button">Apply</button>
+          </div>
+        </div>
+      </div>
+      <footer class="cart-drawer__footer">
+        <p class="cart-drawer__total">Estimated total <strong>₹0</strong></p>
+        <p class="cart-drawer__savings" hidden></p>
+        <p class="cart-drawer__note cart-drawer__limit" role="status" hidden>Maximum 10 per order</p>
+        <p class="cart-drawer__note">Inclusive of taxes &amp; free shipping.</p>
+        <button type="button" class="cart-drawer__checkout" disabled>Checkout</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="brag-checkout" aria-labelledby="brag-checkout-title" aria-modal="true">
+    <button class="brag-checkout__close" type="button" aria-label="Close checkout">×</button>
+    <h2 id="brag-checkout-title" tabindex="-1">Checkout</h2>
+    <div class="brag-checkout__summary" aria-live="polite"></div>
+    <p class="brag-checkout__tax">Inclusive of taxes &amp; free shipping</p>
+    <form class="brag-checkout__form" novalidate>
+      <fieldset class="brag-checkout__fields">
+        <legend class="brag-checkout__sr">Contact and shipping details</legend>
+        <label class="brag-checkout__field">Full name
+          <input name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="bb-error-name">
+          <span class="brag-checkout__error" id="bb-error-name"></span>
+        </label>
+        <label class="brag-checkout__field">Email
+          <input name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="bb-error-email">
+          <span class="brag-checkout__error" id="bb-error-email"></span>
+        </label>
+        <label class="brag-checkout__field">Phone number (10 digits)
+          <input name="phone" type="tel" autocomplete="tel" maxlength="10" inputmode="numeric" required aria-describedby="bb-error-phone">
+          <span class="brag-checkout__error" id="bb-error-phone"></span>
+        </label>
+        <label class="brag-checkout__field">Pincode (6 digits)
+          <input name="pincode" type="text" autocomplete="postal-code" maxlength="6" inputmode="numeric" required aria-describedby="bb-error-pincode">
+          <span class="brag-checkout__error" id="bb-error-pincode"></span>
+        </label>
+        <label class="brag-checkout__field">Address line 1
+          <input name="line1" type="text" autocomplete="address-line1" maxlength="250" required aria-describedby="bb-error-line1">
+          <span class="brag-checkout__error" id="bb-error-line1"></span>
+        </label>
+        <label class="brag-checkout__field">Address line 2 (optional)
+          <input name="line2" type="text" autocomplete="address-line2" maxlength="250" aria-describedby="bb-error-line2">
+          <span class="brag-checkout__error" id="bb-error-line2"></span>
+        </label>
+        <label class="brag-checkout__field">City
+          <input name="city" type="text" autocomplete="address-level2" maxlength="100" required aria-describedby="bb-error-city">
+          <span class="brag-checkout__error" id="bb-error-city"></span>
+        </label>
+        <label class="brag-checkout__field">State / Union territory
+          <select name="state" autocomplete="address-level1" required aria-describedby="bb-error-state"><option value="">Choose state / Union territory</option></select>
+          <span class="brag-checkout__error" id="bb-error-state"></span>
+        </label>
+      </fieldset>
+      <button class="brag-checkout__submit" type="submit">Proceed to Pay</button>
+    </form>
+    <p class="brag-checkout__message" role="status" aria-live="polite"></p>
+    <div class="brag-checkout__delivery" hidden>
+      <h3>Shipping address</h3>
+      <p></p>
+    </div>
+    <p class="brag-checkout__reference" hidden></p>
+    <p class="brag-checkout__success-note" hidden>A confirmation email and shipping update will follow.</p>
+  </dialog>
+
+  <template id="cart-item-template">
+    <li class="cart-item">
+      <img class="cart-item__image" width="80" height="80" alt="">
+      <div class="cart-item__info">
+        <h3 class="cart-item__title"></h3>
+        <p class="cart-item__prices"><strong></strong><s></s><span></span></p>
+        <div class="cart-item__actions">
+          <div class="cart-item__stepper">
+            <button type="button" data-action="decrease" aria-label="Decrease quantity">−</button>
+            <output aria-label="Quantity">1</output>
+            <button type="button" data-action="increase" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="cart-item__remove" data-action="remove" aria-label="Remove item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <strong class="cart-item__total"></strong>
+    </li>
+  </template>
+  <script src="story-behind.js" defer></script>
+  <script src="faq.js" defer></script>
+</body>
+</html>

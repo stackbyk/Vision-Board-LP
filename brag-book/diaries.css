@@ -1,0 +1,229 @@
+.diaries-introduction {
+  margin-top: 64px;
+  padding-block: 72px 24px;
+  background: #F6F1FF;
+  font-family: var(--font-body);
+}
+
+.diaries {
+  margin-top: 64px;
+  padding: 72px 0 24px;
+  background: #F6F1FF;
+  font-family: var(--font-body);
+}
+
+.diaries__header {
+  padding: 0 48px;
+  text-align: center;
+}
+
+.diaries__header::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: 24px auto 0;
+  background: var(--lmd-purple);
+}
+
+.diaries__eyebrow {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.diaries__header h2 {
+  margin: 0;
+  font-style: italic;
+}
+
+.diaries__intro {
+  max-width: 560px;
+  margin: 14px auto 0;
+}
+
+.diaries__scroll-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-inline: 48px;
+}
+
+.diaries__scroll-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--lmd-purple);
+  border-radius: 50%;
+  background: var(--lmd-white);
+  color: var(--lmd-purple);
+  font: 400 24px / 1 var(--font-body);
+  cursor: pointer;
+}
+
+.diaries__scroll-controls button:not(:disabled):hover {
+  background: var(--lmd-purple);
+  color: var(--lmd-white);
+}
+
+.diaries__scroll-controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.diaries__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 16px 16px;
+}
+
+.diaries__filters button {
+  height: 36px;
+  padding-inline: 16px;
+  border: 1px solid var(--lmd-purple);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lmd-purple);
+  font: var(--fw-body) 13px var(--font-body);
+  cursor: pointer;
+}
+
+.diaries__filters button[aria-pressed="false"]:hover {
+  background: var(--lmd-lavender);
+}
+
+.diaries__filters button[aria-pressed="true"] {
+  background: var(--lmd-purple);
+  color: var(--lmd-white);
+}
+
+.diaries__row {
+  --diaries-gutter: 48px;
+  display: flex;
+  gap: 16px;
+  padding: 8px var(--diaries-gutter) 20px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--diaries-gutter);
+  scrollbar-color: var(--lmd-purple) var(--lmd-lavender);
+  scrollbar-width: thin;
+}
+
+.diaries__row.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.diaries__card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 328px;
+  height: 560px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid #E5E0EE;
+  border-radius: 16px;
+  background: var(--lmd-white);
+  scroll-snap-align: start;
+}
+
+.diaries__card:hover {
+  box-shadow: 0 8px 18px rgba(71, 44, 125, 0.18);
+}
+
+.diaries__card[hidden],
+.diaries__filters[hidden] {
+  display: none;
+}
+
+.diaries__embed {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  background: var(--lmd-lavender);
+}
+
+.diaries__embed iframe {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: auto;
+}
+
+.diaries__badge {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--lmd-white);
+  pointer-events: none;
+}
+
+.diaries__permalink {
+  align-self: start;
+  margin: 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.diaries__permalink:hover {
+  text-decoration: underline;
+}
+
+.diaries :focus-visible {
+  outline: 3px solid var(--lmd-lime);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--lmd-purple);
+}
+
+.diaries__row:focus-visible,
+.diaries__embed iframe:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .diaries__scroll-controls {
+    display: none;
+  }
+}
+
+@media (width < 768px) {
+  .diaries-introduction {
+    padding-top: 48px;
+  }
+
+  .diaries {
+    padding-block: 48px 24px;
+  }
+
+  .diaries__header {
+    padding-inline: 16px;
+  }
+
+  .diaries__scroll-controls {
+    padding-inline: 16px;
+  }
+
+  .diaries__row {
+    --diaries-gutter: 16px;
+  }
+
+  .diaries__card {
+    width: min(328px, calc(100vw - 56px));
+  }
+}
+

@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import Razorpay from "razorpay";
 import { createClient } from "@supabase/supabase-js";
+import { recordBragBookPayment } from "../lib/bragbook-orders.js";
 import { recordCapturedPayment } from "../lib/paid-booking.js";
 
 export const config = { api: { bodyParser: false } };
@@ -30,6 +31,11 @@ export default async function handler(req, res) {
     if (!payment?.order_id) return res.status(200).json({ received: true });
     gateway ||= new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: process.env.RAZORPAY_KEY_SECRET });
     const order = await gateway.orders.fetch(payment.order_id);
+    if (order.notes?.productId === "brag-book") {
+      database ||= createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+      await recordBragBookPayment(database, order, payment);
+      return res.status(200).json({ received: true });
+    }
     const bookingId = order.notes?.booking_id || order.receipt?.replace(/^vb_/, "");
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(bookingId))) {
       return res.status(200).json({ received: true });
